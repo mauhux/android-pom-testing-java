@@ -1,0 +1,14 @@
+@login
+Feature: Login SwagLabs
+
+  @login_success
+  Scenario: Login con credenciales validas
+    Given que estoy en la aplicacion de Swag Labs
+    When ingreso mis credenciales username "standard_user" y password "secret_sauce"
+    Then el inicio de sesion es exitoso
+
+  @login_locked_user
+    Scenario: Login con usuario bloqueado
+      Given que estoy en la aplicacion de Swag Labs
+      When ingreso mis credenciales username "locked_out_user" y password "secret_sauce"
+      Then se muestra el mensaje de error: "Sorry, this user has been locked out."
